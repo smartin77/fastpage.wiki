@@ -178,10 +178,10 @@ Status messages are defined as arrays by language ID in file `_config_messages.i
 For each content file you can use its own images, media, or other files. These are stored in  subfolders named as attachmet type inside content folders. Each content file has own subfolder inside its attachment type.
 
 * content
-* *    static
-* * *   file
-* * *   img
-* * *   media
+* * static
+* * * file
+      img
+      media
 * * *       _homepage.en.htt
 * * *       _homepage.de.htt
 * * *       _homepage.sk.htt
