@@ -69,6 +69,15 @@ When you have template of main layout (a HTML) file you can use curly brackets w
 ```
 
 ### Fetching template content
+Content of each parsed template can be get as `string` using  `$tpl->fetch()`. You can do further processing and then write to output or do something else.
+
+```php
+$tpl->parse('ARTICLE_TPL', 'article_tpl');
+
+$article = $tpl->fetch('ARTICLE_TPL');
+
+echo htmlspecialchars($article);
+```
 
 ### Templates and Content files
 Templates are stored in folders for each supported language. `FastPage` then loads template from particular folder depended on selected language.
