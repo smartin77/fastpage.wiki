@@ -79,10 +79,114 @@ $article = $tpl->fetch('ARTICLE_TPL');
 echo htmlspecialchars($article);
 ```
 
-### Templates and Content files
-Templates are stored in folders for each supported language. `FastPage` then loads template from particular folder depended on selected language.
+### Template variables
+You can use assign some strings as template variables and put them to the template.
 
-Web content files are stored in one folder with extension `htt` (you can use other). Content files are HTML fragments mostly with articles, forms or other parts of web page.
+```php
+$tpl->assign("VAR_SAY_HELLO", "HELLO");
+```
+and then you can use it in template.
 
-# Content translation
-Content files have also language suffix (for example `contact.en.htt`)
+```html
+<p>
+  {VAR_SAY_HELLO}
+</p>
+```
+
+### Dynamic blocks
+FastTemplate class can also use dynamic block, which are multiple template blocks inside other template.
+
+Dynamic block starts as <!-- DBS: _block_name --> and ends <!-- DBE: _block_name --> with desired html code between these block definitions.
+
+In template:
+
+```html
+<!DOCTYPE html>
+<html >
+  <head>
+    Page title
+  <head>
+
+  <body>
+    <table>
+      <!-- DBS: table_row_tpl -->
+      <tr>
+        <td>{VAR_COL1}<td>
+        <td>{VAR_COL2}<td>
+        <td>{VAR_COL3}<td>
+        <td>{VAR_COL4}<td>
+      <tr>
+      <!-- DBS: table_row_tpl -->
+    </table>
+  <body>
+</html>
+```
+
+In PHP:
+
+```php
+$tpl->define_dynamic('table_row_tpl', 'main_table_tpl');
+
+for ($i=1;$i<=$row;$i++)
+{
+   $tpl->assign(VAR_COL1, $col1_val)
+   $tpl->assign(VAR_COL2, $col2_val)
+   $tpl->assign(VAR_COL3, $col3_val)
+   $tpl->assign(VAR_COL4, $col4_val)
+
+   $tpl->parse('TABLE_ROW_TPL', '.table_row_tpl');
+}
+
+```
+
+Where `table_row_tpl` is our dynamic template definition and `main_table_tpl` is the alias of template with main. Heve to be defined previously. Using dot before template alias appends part of current block after previous.
+
+All unparsed dynamic templates have to be cleared before main content will be parsed.
+
+```php
+$tpl->clear_dynamic('MAIN_CONTENT_TPL', $block_alias);
+```
+
+If you are going to build more complex page, you can store block aliases you want to clear into some array and then clear them all in cycle.
+
+## Templates and Content files
+FastPage templates are stored in folders for each supported language. `FastPage` then loads template from particular folder depended on selected language.
+
+Web content files are stored in one folder with extension `htt` (you can use another). Content files are HTML fragments mostly with articles, forms or other parts of web page.
+
+## Languages
+Supported languages are set-up in config file `_config.inc.php` as `$locale` array.
+
+For example:
+
+```php
+$locale[1]['code'] = "en";         // language code
+$locale[1]['locale'] = "en_US";    // language locale
+$locale[1]['name'] = "English";    // language name
+```
+
+Language code is used as differentiation of template localization.
+
+First dimension of array is used as language ID.
+
+## Content translation
+Content files have also language code suffix (for example `contact.en.htt`). For defining one content for more languages use same file name with language suffix for all supported languages (for example: `contact.de.htt`, `contact.ru.htt`, `contact.sk.htt`).
+
+Status messages are defined as arrays by language ID in file `_config_messages.inc.php`.
+
+## Content attachments
+For each content file you can use its own images, media, or other files. These are stored in  subfolders named as attachmet type inside content folders. Each content file has own subfolder inside its attachment type.
+
+* /content
+**    /static
+***   /file
+***   /img
+***   /media
+*       _homepage.en.htt
+*       _homepage.de.htt
+*       _homepage.sk.htt
+*       article1.en.htt
+*       article1.de.htt
+*       article1.sk.htt
+
+
