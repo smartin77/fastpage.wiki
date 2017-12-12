@@ -181,8 +181,23 @@ For each content file you can use its own images, media, or other files. These a
 /content
    /static
       /file
+         /_homepage
+            about_us.pdf
+         /article1
+            pricelist.pdf
       /img
+         /_homepage
+            about_us.jpg
+         /article1
+            article_image1.jpg
+            article_image2.jpg
+            article_image3-en.jpg
+            article_image3-de.jpg
+            article_image3-sk.jpg
       /media
+         /_homepage
+            about_us.mp4
+         /article1
       _homepage.en.htt
       _homepage.de.htt
       _homepage.sk.htt
@@ -190,4 +205,6 @@ For each content file you can use its own images, media, or other files. These a
       article1.de.htt
       article1.sk.htt
 ```
+
+Then you can easily use attachments inside content using their path substitution and their names.
 
