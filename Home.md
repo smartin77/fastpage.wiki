@@ -232,5 +232,5 @@ Then you can easily put attachments inside content using their path substitution
 </html>
 ```
 
-Attachment path substitutions will be replaced with their actual path in output.
+Attachment path substitutions will be replaced with their actual path on output.
 
