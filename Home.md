@@ -1,6 +1,6 @@
 # FastPage overview
 FastPage is a simple templated `PHP` website based on PHP and `FT` library made by `Cornel Alexa` (`FastTemplate` replacement).
-Page content is stored only as text files and layout templates, that's mean you no need to use database.
+Page content is stored only as text files and layout templates, that's mean you no need to use database `static` module.
 Content files, templates and status messages can be translated.
 
 Project is useful for very simple templated web pages powered by PHP.
