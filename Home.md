@@ -198,6 +198,7 @@ For each content file you can use its own images, media, or other files. These a
          /_homepage
             about_us.mp4
          /article1
+            how_to_shop_with_us.mp4
       _homepage.en.htt
       _homepage.de.htt
       _homepage.sk.htt
@@ -206,5 +207,30 @@ For each content file you can use its own images, media, or other files. These a
       article1.sk.htt
 ```
 
-Then you can easily use attachments inside content using their path substitution and their names.
+Then you can easily put attachments inside content using their path substitution and their file names.
+
+```html
+<!DOCTYPE html>
+<html >
+  <head>
+    Page title
+  <head>
+
+  <body>
+    ...
+    <img src="[IMG_SRC]article_image3-en.jpg">
+    ...
+    <a href="[FILE_SRC]pricelist.pdf">download file 'pricelist.pdf'</a>
+    ...
+    <video width="320" height="240" controls>
+       <source src="[MEDIA_SRC]how_to_shop_with_us.mp4" type="video/mp4">
+       Your browser does not support the video tag.
+    </video>
+
+
+  <body>
+</html>
+```
+
+Attachment path substitutions will be replaced with their actual path in output.
 
