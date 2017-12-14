@@ -76,12 +76,12 @@ echo htmlspecialchars($article);
 ```
 
 ### Template variables
-You can use assign some strings as template variables and put them to the template.
+You can `assign` some strings as template variables and put them to the template.
 
 ```php
 $tpl->assign("VAR_SAY_HELLO", "HELLO");
 ```
-and then you can use it in template.
+and then you can use those variables in template.
 
 ```html
 <p>
