@@ -90,7 +90,7 @@ and then you can use those variables in template.
 ```
 
 ### Dynamic blocks
-FastTemplate class can also use dynamic block, which are multiple template blocks inside other template.
+FT class can also use dynamic blocks, which are multiple template blocks inside other template.
 
 Dynamic block starts as <!-- DBS: _block_name --> and ends <!-- DBE: _block_name --> with desired html code between these block definitions.
 
