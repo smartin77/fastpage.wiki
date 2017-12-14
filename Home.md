@@ -77,6 +77,9 @@ echo htmlspecialchars($article);
 
 ### Template variables
 You can `assign` some strings as template variables and put them to the template.
+Variable keys can be within range `([A-Z0-9_]+)`.
+
+It will be better when you use as much descriptive keys as possible. FastPage uses key prefix `VAR_` for variables, `VAL_` for form values and suffix `_TPL` for templates.
 
 ```php
 $tpl->assign("VAR_SAY_HELLO", "HELLO");
@@ -88,6 +91,9 @@ and then you can use those variables in template.
   {VAR_SAY_HELLO}
 </p>
 ```
+
+#### Note
+> Even if we are using keywords in curly bracket for templates and variables, these both are internally different types.
 
 ### Dynamic blocks
 FT class can also use dynamic blocks, which are multiple template blocks inside other template.
