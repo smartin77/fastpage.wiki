@@ -152,7 +152,7 @@ If you are going to build more complex page, you can store block aliases you wan
 ## Templates and Content files
 FastPage templates are stored in folders for each supported language. `FastPage` then loads template from particular folder depended on selected language.
 
-Web content files are stored in one folder with extension `htt` (you can use another). Content files are HTML fragments mostly with articles, forms or other parts of web page.
+Web content files are stored in one folder with extension `htt` (you can use another extension). Content files are HTML fragments mostly with articles, forms or other parts of web page.
 
 ## Languages
 Supported languages are set-up in config file `_config.inc.php` as `$locale` array.
