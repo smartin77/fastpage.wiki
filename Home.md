@@ -165,7 +165,7 @@ $locale[1]['locale'] = "en_US";    // language locale
 $locale[1]['name'] = "English";    // language name
 ```
 
-Language code is used as differentiation of template localization.
+Language code is used for differentiation of template localization.
 
 First dimension of array is used as language ID.
 
