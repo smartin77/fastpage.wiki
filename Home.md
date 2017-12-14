@@ -12,21 +12,19 @@ You can setup there some variables for content folders, supported languages and 
 # Templates
 You can modify templates for your own usage. Used template page is just for demonstration purpose.
 
-# FT PHP Library
+# FT PHP Library usage
 FT library was created as replacement of PHP class `FastTemplate`.
 
-## Usage
-First you need to create new instance of `FastTemplate` class with path to templates folder. Templates are HTML `layout` fragments of your web page (with file extension `tpl` - you can use other extension).
-
-### Initialization
-First you need to initialize new instance of template object. FastPage loads templates from different folder for each supported language.
+##
+First you need to create new instance of `FastTemplate` class with path to templates folder. Templates are HTML `layout` fragments of your web page (with file extension `tpl` - you can setup other extension in config file).
+`FastPage` loads templates from particular folder for each supported language.
 
 ```php
 $tpl = new FastTemplate('./tpl/en/');
 ```
 
 ### A defining teplates
-You have also define array with template files and their aliases
+You have also to define array with template files and their aliases
 
 ```php
 $tpl->define(array(
