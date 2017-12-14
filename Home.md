@@ -40,7 +40,7 @@ $tpl->FastPrint('ALL');
 ```
 We are parsing templates in reverse order as they are used, so we are going first to parse left side menu and then rest of web page layout.
 
-Finally we parse main layout template and then its ready to print `ALL` to output. Simple `echo` with all the content.
+Finally we parse main layout template and then its ready to print `ALL` to output. A simple `echo` with all the content.
 
 ### Insert template to other template
 When you have template of main layout (a HTML) file you can use curly brackets with template alias inside HTML source code on desired place where should be template parsed.
