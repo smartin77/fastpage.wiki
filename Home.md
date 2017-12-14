@@ -14,9 +14,7 @@ You can modify templates for your own usage. Used template page is just for demo
 
 # FT PHP Library usage
 FT library was created as replacement of PHP class `FastTemplate`.
-
-##
-First you need to create new instance of `FastTemplate` class with path to templates folder. Templates are HTML `layout` fragments of your web page (with file extension `tpl` - you can setup other extension in config file).
+You need to create new instance of `FastTemplate` class with path to templates folder. Templates are HTML `layout` fragments of your web page (with file extension `tpl` - you can setup other extension in config file).
 `FastPage` loads templates from particular folder for each supported language.
 
 ```php
