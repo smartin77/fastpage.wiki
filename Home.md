@@ -22,7 +22,7 @@ $tpl = new FastTemplate('./tpl/en/');
 ```
 
 ### A defining teplates
-You have also to define array with template files and their aliases
+You also have to define array with template files and their aliases
 
 ```php
 $tpl->define(array(
