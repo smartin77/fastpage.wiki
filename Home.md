@@ -98,7 +98,7 @@ In template:
 
 ```html
 <!DOCTYPE html>
-<html >
+<html>
   <head>
     Page title
   <head>
@@ -121,6 +121,8 @@ In template:
 In PHP:
 
 ```php
+$tpl->define(array('page_tpl', 'page.tpl'));
+
 $tpl->define_dynamic('table_row_tpl', 'main_table_tpl');
 
 for ($i=1;$i<=$row;$i++)
@@ -133,9 +135,11 @@ for ($i=1;$i<=$row;$i++)
    $tpl->parse('TABLE_ROW_TPL', '.table_row_tpl');
 }
 
+$tpl->parse('ALL', 'page_tpl');
+$tpl->FastPrint('ALL');
 ```
 
-Where `table_row_tpl` is our dynamic template definition and `main_table_tpl` is the alias of template with main. Heve to be defined previously. Using dot before template alias appends part of current block after previous.
+Where `table_row_tpl` is our dynamic template definition and `page_tpl` is the alias of template with main page. Using `dot` before template alias appends part of current block after previous.
 
 All unparsed dynamic templates have to be cleared before main content will be parsed.
 
