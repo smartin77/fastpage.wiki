@@ -236,8 +236,8 @@ Attachment path substitutions will be replaced with their actual path on output.
 
 ## Try it out
 A newly cloned project is actually working. Except of landing page, the only page works is the "Contact" with simple contact form, but you need to set-up `$_CFG['sys']['emlrecipients'][]` with at least one email recipient and email address of current web `$_CFG['sys']['emlweb']`  in `_config.inc.php`.
-For `$_CFG['sys']['emlweb']` you can use default web email address such as info@ourweb.com or web@ourweb.com, but you can use concrete persons email.
-Further recipients are set in `$_CFG['sys']['emlrecipients'][]`.
+For `$_CFG['sys']['emlweb']` you can use default web email address such as `info@ourweb.com` or `web@ourweb.com`, but you can use email adres of specific person.
+Further recipients can be set in `$_CFG['sys']['emlrecipients'][]`.
 
 For debugging or monitoring purpose you can also use optional setting `$_CFG['sys']['emladmin'`. To this address will be sent a `BCC` of original email.
 
