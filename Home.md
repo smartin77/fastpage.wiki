@@ -239,6 +239,6 @@ A newly cloned project is actually working. Except of landing page, the only pag
 For `$_CFG['sys']['emlweb']` you can use default web email address such as `info@ourweb.com` or `web@ourweb.com`, but you can use email adres of specific person.
 Further recipients can be set in `$_CFG['sys']['emlrecipients'][]`.
 
-For debugging or monitoring purpose you can also use optional setting `$_CFG['sys']['emladmin'`. To this address will be sent a `BCC` of original email.
+For debugging or monitoring purpose you can also use optional setting `$_CFG['sys']['emladmin']`. To this address will be sent a `BCC` of original email.
 
 If you want to use more complex form, you need also to modify `static_forms.php` where is form processing with validation.
